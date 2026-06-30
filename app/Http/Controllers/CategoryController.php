@@ -12,7 +12,9 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        //
+       $categories = Category::all();
+       return view('categories.index', compact('categories'));
+
     }
 
     /**
@@ -28,8 +30,17 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+       $request->validate([
+            'name' => 'required|string|max:10',
+       ]);
+
+       Category::create([
+            'name'=> $request->name,
+            'slug' => str()->slug($request->name),
+       ]);
+       return redirect()->back()->with('success', 'Kategori berhasil ditambahkan');
     }
+
 
     /**
      * Display the specified resource.
